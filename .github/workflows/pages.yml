@@ -1,17 +1,18 @@
 name: Publicar no GitHub Pages
+# O Pages publica a raiz da branch main. Este workflow monta o site e grava o resultado
+# (index.html, 404.html, assets/) na raiz, sempre que o código muda.
 on:
   push:
     branches: [main]
+    paths: ['src/**', 'app.html', 'package.json', 'package-lock.json', 'vite.config.ts', 'public/favicon.svg', '.env.pages']
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  publicar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,17 +22,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:pages
-      # O Pages não conhece as rotas do React: o 404.html devolve o próprio site.
-      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html 404.html assets favicon.svg .nojekyll
+          git diff --cached --quiet || (git commit -m "Atualiza o site publicado no GitHub Pages" && git push)

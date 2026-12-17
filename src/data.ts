@@ -7,7 +7,9 @@ export const segmentLabels={residential:'Residencial',commercial:'Comercial',rur
 
 // Fotos baixadas do site atual da imobiliária (scripts/baixar-fotos.mjs).
 // first: número da foto que abre o anúncio (as demais seguem na ordem).
-const photos=(code:number,count:number,first=1,coverAlt?:string):Photo[]=>{const order=[first,...Array.from({length:count},(_,i)=>i+1).filter(n=>n!==first)];return order.map((n,i)=>({id:`${code}-${n}`,path:`${import.meta.env.BASE_URL}imoveis/${code}/${n}.webp`,alt:i===0&&coverAlt?coverAlt:`Imóvel cód. ${code}, foto ${i+1}`,sort_order:i,cover:i===0}))};
+// Pasta das fotos: no GitHub Pages (modo branch) elas são servidas direto de public/imoveis.
+export const IMG:string=(import.meta.env.VITE_IMG_BASE as string|undefined)||`${import.meta.env.BASE_URL}imoveis/`;
+const photos=(code:number,count:number,first=1,coverAlt?:string):Photo[]=>{const order=[first,...Array.from({length:count},(_,i)=>i+1).filter(n=>n!==first)];return order.map((n,i)=>({id:`${code}-${n}`,path:`${IMG}${code}/${n}.webp`,alt:i===0&&coverAlt?coverAlt:`Imóvel cód. ${code}, foto ${i+1}`,sort_order:i,cover:i===0}))};
 const sale=(price:number|null):Offer[]=>[{purpose:'sale',price,currency:'BRL',price_on_request:price===null}];
 const base={country:'Brasil',region:'RJ',status:'published' as const,availability:'available' as const,currency:'BRL',segment:'residential' as const,area_unit:'m²' as const,bathrooms:null,parking_spaces:null,public_address:null};
 
