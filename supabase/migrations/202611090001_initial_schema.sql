@@ -1,4 +1,4 @@
--- Mundo e Mercado Imóveis: catálogo, ofertas, fotos e acesso administrativo.
+-- Serra Alta Imperial Imóveis: catálogo, ofertas, fotos e acesso administrativo.
 create extension if not exists pgcrypto;
 
 create table if not exists public.admin_users (
@@ -108,7 +108,7 @@ create table if not exists public.public_settings (
   value jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
-insert into public.public_settings(key,value) values ('site',jsonb_build_object('brand','Mundo e Mercado','whatsapp','','email','','city','','about','')) on conflict do nothing;
+insert into public.public_settings(key,value) values ('site',jsonb_build_object('brand','Serra Alta Imperial Imóveis','whatsapp','','email','','city','','about','')) on conflict do nothing;
 
 alter table public.admin_users enable row level security;
 alter table public.property_types enable row level security;
