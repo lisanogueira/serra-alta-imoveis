@@ -314,3 +314,10 @@ html{scroll-padding-top:90px}
 .sa-sub{color:var(--muted);font-size:17px;margin:-8px 0 0}
 .sa-fav-page{padding-bottom:96px}
 .sa-card-foot .sa-btn-outline{min-height:40px}
+/* plantas */
+.sa-plan-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.sa-plan-tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #d8d3c6;background:#fff;color:#16352a;font-weight:600}
+.sa-plan-tabs button.on{background:#16352a;border-color:#16352a;color:#fff}
+.sa-plan-card{background:#fff;border:1px solid #e6e1d5;border-radius:16px;padding:14px}
+.sa-plan-svg{display:block;width:100%;height:auto}
+.sa-plan-note{font-size:14px;color:#5d6a62;margin-top:10px}
