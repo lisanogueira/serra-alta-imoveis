@@ -6,7 +6,8 @@ export const purposeLabels:Record<Purpose,string>={sale:'Comprar',long_rent:'Alu
 export const segmentLabels={residential:'Residencial',commercial:'Comercial',rural:'Sítios e áreas rurais'};
 
 // Fotos baixadas do site atual da imobiliária (scripts/baixar-fotos.mjs).
-const photos=(code:number,count:number):Photo[]=>Array.from({length:count},(_,i)=>({id:`${code}-${i+1}`,path:`/imoveis/${code}/${i+1}.webp`,alt:`Imóvel cód. ${code}, foto ${i+1}`,sort_order:i,cover:i===0}));
+// first: número da foto que abre o anúncio (as demais seguem na ordem).
+const photos=(code:number,count:number,first=1):Photo[]=>{const order=[first,...Array.from({length:count},(_,i)=>i+1).filter(n=>n!==first)];return order.map((n,i)=>({id:`${code}-${n}`,path:`/imoveis/${code}/${n}.webp`,alt:`Imóvel cód. ${code}, foto ${n}`,sort_order:i,cover:i===0}))};
 const sale=(price:number|null):Offer[]=>[{purpose:'sale',price,currency:'BRL',price_on_request:price===null}];
 const base={country:'Brasil',region:'RJ',status:'published' as const,availability:'available' as const,currency:'BRL',segment:'residential' as const,area_unit:'m²' as const,bathrooms:null,parking_spaces:null,public_address:null};
 
@@ -31,7 +32,7 @@ export const demoProperties:Property[]=[
   photos:photos(30,8),tags:['Piscina aquecida','Sauna','Espaço gourmet','Água de mina']},
  {...base,id:'20',code:'20',slug:'casa-com-casa-de-hospedes-itaipava',title:'Casa com casa de hóspedes em Itaipava',neighborhood:'Itaipava',city:'Petrópolis',property_type:'Casa',area:600,bedrooms:3,suites:2,parking_spaces:6,land_area:'21.000 m²',featured:false,created_at:'2026-10-20',offers:sale(2950000),
   description:'A cinco minutos do centro de Itaipava, num terreno de 21 mil m² com horta, árvores frutíferas, gramado e jardim. Boa para casa cheia ou para quem quer explorar como pousada.\n\nCasa principal linear com vista para as montanhas, sala em três ambientes e três quartos (duas suítes). Casa de hóspedes com sala, quatro quartos e dois banheiros, casa de caseiro, espaço gourmet com fogão, forno e churrasqueira, piscina e sauna.',
-  photos:photos(20,8),tags:['Casa de hóspedes','Piscina','Sauna','Horta e frutíferas','Adega']},
+  photos:photos(20,8,2),tags:['Casa de hóspedes','Piscina','Sauna','Horta e frutíferas','Adega']},
  {...base,id:'28',code:'28',slug:'casa-em-araras-terreno-plano',title:'Casa em Araras com terreno plano',neighborhood:'Araras',city:'Petrópolis',property_type:'Casa',area:260,bedrooms:5,suites:1,parking_spaces:4,land_area:'3.700 m²',iptu:750,featured:false,created_at:'2026-10-18',offers:sale(1350000),
   description:'Casa aconchegante com vista para as montanhas, a cinco minutos do centrinho de Araras e a quinze de Itaipava, perto de restaurantes, bistrôs e cachoeiras.\n\nSala em dois ambientes com lareira e cinco quartos (um suíte), em 260 m² construídos num terreno plano de 3.700 m² cercado de árvores frutíferas.',
   photos:photos(28,8),tags:['Lareira','Terreno plano','Árvores frutíferas']},
